@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Open Sans', system-ui, sans-serif;
+  --font-display: 'Poppins', system-ui, sans-serif;
+  
+  --color-primary: #1E40AF; /* Trust Blue */
+  --color-primary-dark: #1e3a8a;
+  --color-cta: #F97316; /* Action Orange */
+  --color-ink: #0F172A; /* Deep Slate */
+  --color-paper: #FCFBF8;
+}
+
+@layer base {
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+  }
+}
+
+@layer utilities {
+  .hero-mask {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Glowing CTA Button */
+.btn-glow {
+  box-shadow: 0 0 20px rgba(254, 123, 2, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+  box-shadow: 0 0 30px rgba(254, 123, 2, 0.6);
+  transform: translateY(-2px);
+}
